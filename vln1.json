@@ -1,0 +1,282 @@
+[
+    {
+        "id": 1000001,
+        "report_type": "sast",
+        "name": "Use of cryptographically weak pseudo-random number generator (PRNG)",
+        "severity": "low",
+        "confidence": "medium",
+        "scanner": {
+            "external_id": "gitlab-advanced-sast",
+            "name": "GitLab Advanced SAST",
+            "vendor": "GitLab"
+        },
+        "identifiers": [
+            {
+                "external_type": "cwe",
+                "external_id": "338",
+                "name": "CWE-338",
+                "url": "https://cwe.mitre.org/data/definitions/338.html"
+            }
+        ],
+        "project_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "uuid": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+        "create_vulnerability_feedback_issue_path": "/api/v4/projects/100000/vulnerability_feedback",
+        "create_vulnerability_feedback_merge_request_path": "/api/v4/projects/100000/vulnerability_feedback",
+        "create_vulnerability_feedback_dismissal_path": "/api/v4/projects/100000/vulnerability_feedback",
+        "project": {
+            "id": 100000,
+            "name": "acme-sample-service",
+            "full_path": "/acme/platform/services/acme-sample-service",
+            "full_name": "acme / platform / services / acme-sample-service"
+        },
+        "dismissal_feedback": null,
+        "issue_feedback": null,
+        "merge_request_feedback": null,
+        "description": "The application uses cryptographically weak random number generators such as Math.random() for security-critical tasks.",
+        "links": [
+            {
+                "url": "https://cwe.mitre.org/data/definitions/338.html"
+            }
+        ],
+        "location": {
+            "file": "acme-sample-service-performance/src/main/resources/k6/common/common.js",
+            "start_line": 7,
+            "end_line": 7
+        },
+        "solution": "Replace weak PRNG with crypto.randomBytes() for cryptographic operations.",
+        "state": "detected",
+        "blob_path": "/acme/platform/services/-/blob/aaaaaaaaa/acme-sample-service-performance/src/main/resources/k6/common/common.js"
+    },
+    {
+        "id": 1000002,
+        "report_type": "dependency_scanning",
+        "name": "Netty vulnerable to request smuggling due to incorrect parsing of chunk extensions",
+        "severity": "high",
+        "confidence": "high",
+        "scanner": {
+            "external_id": "gemnasium-maven",
+            "name": "GitLab SBoM Vulnerability Scanner",
+            "vendor": "GitLab"
+        },
+        "identifiers": [
+            {
+                "external_type": "cve",
+                "external_id": "CVE-2025-58056",
+                "name": "CVE-2025-58056",
+                "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-58056"
+            },
+            {
+                "external_type": "ghsa",
+                "external_id": "GHSA-fghv-69vj-qj49",
+                "name": "GHSA-fghv-69vj-qj49",
+                "url": "https://github.com/advisories/GHSA-fghv-69vj-qj49"
+            }
+        ],
+        "project_fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "uuid": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+        "create_vulnerability_feedback_issue_path": "/api/v4/projects/100000/vulnerability_feedback",
+        "create_vulnerability_feedback_merge_request_path": "/api/v4/projects/100000/vulnerability_feedback",
+        "create_vulnerability_feedback_dismissal_path": "/api/v4/projects/100000/vulnerability_feedback",
+        "project": {
+            "id": 100000,
+            "name": "acme-sample-service",
+            "full_path": "/acme/platform/services/acme-sample-service",
+            "full_name": "acme / platform / services / acme-sample-service"
+        },
+        "dismissal_feedback": null,
+        "issue_feedback": null,
+        "merge_request_feedback": null,
+        "description": "A flaw in netty's parsing of chunk extensions in HTTP/1.1 messages with chunked encoding can lead to request smuggling issues with some reverse proxies.",
+        "links": [
+            {
+                "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-58056"
+            }
+        ],
+        "location": {
+            "file": "acme-sample-service/pom.xml",
+            "dependency": {
+                "package": {
+                    "name": "io.netty/netty-codec-http"
+                },
+                "version": "4.1.124.Final"
+            }
+        },
+        "solution": "Upgrade io.netty/netty-codec-http to a patched version.",
+        "state": "detected",
+        "blob_path": "/acme/platform/services/-/blob/aaaaaaaaa/acme-sample-service/pom.xml"
+    },
+    {
+        "id": 1000003,
+        "report_type": "dependency_scanning",
+        "name": "LZ4 Java Compression has Out-of-bounds memory operations which can cause DoS",
+        "severity": "critical",
+        "confidence": "high",
+        "scanner": {
+            "external_id": "gemnasium-maven",
+            "name": "GitLab SBoM Vulnerability Scanner",
+            "vendor": "GitLab"
+        },
+        "identifiers": [
+            {
+                "external_type": "cve",
+                "external_id": "CVE-2025-12183",
+                "name": "CVE-2025-12183",
+                "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-12183"
+            },
+            {
+                "external_type": "ghsa",
+                "external_id": "GHSA-vqf4-7m7x-wgfc",
+                "name": "GHSA-vqf4-7m7x-wgfc",
+                "url": "https://github.com/advisories/GHSA-vqf4-7m7x-wgfc"
+            }
+        ],
+        "project_fingerprint": "cccccccccccccccccccccccccccccccccccc",
+        "uuid": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+        "create_vulnerability_feedback_issue_path": "/api/v4/projects/100000/vulnerability_feedback",
+        "create_vulnerability_feedback_merge_request_path": "/api/v4/projects/100000/vulnerability_feedback",
+        "create_vulnerability_feedback_dismissal_path": "/api/v4/projects/100000/vulnerability_feedback",
+        "project": {
+            "id": 100000,
+            "name": "acme-sample-service",
+            "full_path": "/acme/platform/services/acme-sample-service",
+            "full_name": "acme / platform / services / acme-sample-service"
+        },
+        "dismissal_feedback": null,
+        "issue_feedback": null,
+        "merge_request_feedback": null,
+        "description": "Out-of-bounds memory operations in org.lz4:lz4-java 1.8.0 and earlier allow remote attackers to cause denial of service and read adjacent memory via untrusted compressed input.",
+        "links": [
+            {
+                "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-12183"
+            }
+        ],
+        "location": {
+            "file": "acme-sample-service/pom.xml",
+            "dependency": {
+                "package": {
+                    "name": "org.lz4/lz4-java"
+                },
+                "version": "1.8.0"
+            }
+        },
+        "solution": "Upgrade to at.yawk.lz4:lz4-java version 1.8.1 or later.",
+        "state": "detected",
+        "blob_path": "/acme/platform/services/-/blob/aaaaaaaaa/acme-sample-service/pom.xml"
+    },
+    {
+        "id": 1000004,
+        "report_type": "dependency_scanning",
+        "name": "Apache Commons Lang is vulnerable to Uncontrolled Recursion when processing long inputs",
+        "severity": "medium",
+        "confidence": "medium",
+        "scanner": {
+            "external_id": "gemnasium-maven",
+            "name": "GitLab SBoM Vulnerability Scanner",
+            "vendor": "GitLab"
+        },
+        "identifiers": [
+            {
+                "external_type": "cve",
+                "external_id": "CVE-2025-48924",
+                "name": "CVE-2025-48924",
+                "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-48924"
+            },
+            {
+                "external_type": "cwe",
+                "external_id": "674",
+                "name": "CWE-674",
+                "url": "https://cwe.mitre.org/data/definitions/674.html"
+            }
+        ],
+        "project_fingerprint": "dddddddddddddddddddddddddddddddddddd",
+        "uuid": "dddddddd-dddd-dddd-dddd-dddddddddddd",
+        "create_vulnerability_feedback_issue_path": "/api/v4/projects/100000/vulnerability_feedback",
+        "create_vulnerability_feedback_merge_request_path": "/api/v4/projects/100000/vulnerability_feedback",
+        "create_vulnerability_feedback_dismissal_path": "/api/v4/projects/100000/vulnerability_feedback",
+        "project": {
+            "id": 100000,
+            "name": "acme-sample-service",
+            "full_path": "/acme/platform/services/acme-sample-service",
+            "full_name": "acme / platform / services / acme-sample-service"
+        },
+        "dismissal_feedback": null,
+        "issue_feedback": null,
+        "merge_request_feedback": null,
+        "description": "Uncontrolled Recursion vulnerability in Apache Commons Lang. The methods ClassUtils.getClass(...) can throw StackOverflowError on very long inputs.",
+        "links": [
+            {
+                "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-48924"
+            }
+        ],
+        "location": {
+            "file": "acme-sample-service/pom.xml",
+            "dependency": {
+                "package": {
+                    "name": "org.apache.commons/commons-lang3"
+                },
+                "version": "3.17.0"
+            }
+        },
+        "solution": "Upgrade org.apache.commons/commons-lang3 to version 3.18.0 or later.",
+        "state": "detected",
+        "blob_path": "/acme/platform/services/-/blob/aaaaaaaaa/acme-sample-service/pom.xml"
+    },
+    {
+        "id": 1000005,
+        "report_type": "dependency_scanning",
+        "name": "Apache Tomcat - Client certificate verification bypass",
+        "severity": "critical",
+        "confidence": "high",
+        "scanner": {
+            "external_id": "gemnasium-maven",
+            "name": "GitLab SBoM Vulnerability Scanner",
+            "vendor": "GitLab"
+        },
+        "identifiers": [
+            {
+                "external_type": "cve",
+                "external_id": "CVE-2025-66614",
+                "name": "CVE-2025-66614",
+                "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66614"
+            },
+            {
+                "external_type": "ghsa",
+                "external_id": "GHSA-fpj8-gq4v-p354",
+                "name": "GHSA-fpj8-gq4v-p354",
+                "url": "https://github.com/advisories/GHSA-fpj8-gq4v-p354"
+            }
+        ],
+        "project_fingerprint": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "uuid": "eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee",
+        "create_vulnerability_feedback_issue_path": "/api/v4/projects/100000/vulnerability_feedback",
+        "create_vulnerability_feedback_merge_request_path": "/api/v4/projects/100000/vulnerability_feedback",
+        "create_vulnerability_feedback_dismissal_path": "/api/v4/projects/100000/vulnerability_feedback",
+        "project": {
+            "id": 100000,
+            "name": "acme-sample-service",
+            "full_path": "/acme/platform/services/acme-sample-service",
+            "full_name": "acme / platform / services / acme-sample-service"
+        },
+        "dismissal_feedback": null,
+        "issue_feedback": null,
+        "merge_request_feedback": null,
+        "description": "Tomcat did not validate that the host name provided via the SNI extension was the same as the host name provided in the HTTP host header field, allowing client certificate authentication bypass.",
+        "links": [
+            {
+                "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66614"
+            }
+        ],
+        "location": {
+            "file": "acme-sample-service/pom.xml",
+            "dependency": {
+                "package": {
+                    "name": "org.apache.tomcat.embed/tomcat-embed-core"
+                },
+                "version": "11.0.11"
+            }
+        },
+        "solution": "Upgrade to Apache Tomcat 11.0.15 or later, 10.1.50 or later, or 9.0.113 or later.",
+        "state": "detected",
+        "blob_path": "/acme/platform/services/-/blob/aaaaaaaaa/acme-sample-service/pom.xml"
+    }
+]
